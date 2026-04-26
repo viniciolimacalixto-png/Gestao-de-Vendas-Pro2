@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -173,7 +172,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
 .badge-yellow { background: #fef3c7; color: #b45309; }
 .badge-blue { background: #dbeafe; color: #1e40af; }
 .badge-red { background: #fee2e2; color: #b91c1c; }
-.badge-purple { background: #ede9fe; color: #5b21b6; } /* NOVO VINTED */
+.badge-purple { background: #ede9fe; color: #5b21b6; }
 .action-btn {
   border: none;
   border-radius: 8px;
@@ -185,7 +184,9 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
 .btn-green { background: var(--green); color: white; }
 .btn-blue { background: var(--blue); color: white; }
 .btn-gray { background: #f1f5f9; color: var(--textsub); }
-.btn-purple { background: #8b5cf6; color: white; } /* NOVO VINTED */
+.btn-purple { background: #8b5cf6; color: white; }
+.btn-red { background: #fee2e2; color: #b91c1c; }
+.btn-orange { background: #fef3c7; color: #b45309; }
 .form-input {
   width: 100%;
   padding: 10px 12px;
@@ -219,7 +220,9 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
   border-radius: 24px;
   padding: 24px;
   width: 90%;
-  max-width: 320px;
+  max-width: 340px;
+  max-height: 90vh;
+  overflow-y: auto;
 }
 #toast {
   position: fixed;
@@ -238,6 +241,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
 }
 #toast.show { opacity: 1; }
 .empty { text-align: center; padding: 40px 20px; color: var(--textsub); }
+.empty-sub { text-align: center; padding: 10px; color: var(--textsub); font-size: 0.75rem; }
 </style>
 </head>
 <body>
@@ -252,13 +256,13 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
       <div id="kpi-grid" class="kpi-grid"></div>
       <div id="alert-strip" class="alert-strip"></div>
 
-      <!-- WIDGET VINTED (NOVO) -->
+      <!-- WIDGET VINTED -->
       <div id="vintedWidget" class="card" style="background: linear-gradient(135deg, #f3e8ff, #faf5ff); border-left: 4px solid #8b5cf6;">
-        <div class="card-title">💜 Vinted - Resumo de pagamentos</div>
+        <div class="card-title">Vinted — Resumo de pagamentos</div>
         <div id="vintedWidgetContent"></div>
       </div>
 
-      <!-- NOVO CARD: GRÁFICO DE DISTRIBUIÇÃO FINANCEIRA -->
+      <!-- GRÁFICO DE DISTRIBUIÇÃO FINANCEIRA -->
       <div class="card">
         <div class="card-title">💰 Distribuição financeira</div>
         <div class="donut-wrap">
@@ -267,13 +271,13 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
         </div>
       </div>
 
-      <!-- NOVO CARD: PRODUTOS PROBLEMÁTICOS -->
+      <!-- PRODUTOS PROBLEMÁTICOS -->
       <div class="card">
         <div class="card-title">⚠️ Produtos problemáticos</div>
         <div id="badProductsList" class="item-meta" style="max-height:200px; overflow-y:auto;"></div>
       </div>
 
-      <!-- NOVO CARD: LUCRO POTENCIAL -->
+      <!-- LUCRO POTENCIAL -->
       <div class="card">
         <div class="card-title">✨ Projeção de lucro potencial</div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -381,7 +385,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
       <div id="insumosContainer"></div>
     </div>
 
-    <!-- VINTED (NOVA PÁGINA) -->
+    <!-- VINTED -->
     <div id="page-vinted" class="page">
       <div id="vintedSummaryCard" class="card"></div>
       <div id="vintedParaEnviarCard"></div>
@@ -389,7 +393,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
       <div id="vintedRecebidosCard"></div>
     </div>
 
-    <!-- FORMULÁRIO (atualizado com lote e campos Vinted) -->
+    <!-- FORMULÁRIO -->
     <div id="page-form" class="page">
       <div class="card">
         <div class="card-title">📌 Modo de registro</div>
@@ -400,33 +404,21 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
         </div>
         <div><label>Nome do produto</label><input id="f_nome" class="form-input" list="prodPresets"></div>
         <datalist id="prodPresets">
-          <option>Instax Mini 7</option>
-          <option>Instax Mini 8</option>
-          <option>Instax Mini 9</option>
-          <option>Instax Mini 10</option>
-          <option>Instax Mini 11</option>
-          <option>Instax Mini 12</option>
-          <option>Instax Mini 13</option>
-          <option>Instax Link 1</option>
-          <option>Instax Link 2</option>
-          <option>Instax Link 3</option>
-          <option>Kodak Mini 2</option>
-          <option>Kodak Mini 3</option>
-          <option>Kodak Step Printer</option>
-          <option>Kodak Dock Printer</option>
-          <option>Kodak Cartucho Tinta</option>
-          <option>Instax Ink Cartridge</option>
-          <option>Polaroid Go Ink</option>
-          <option>Polaroid Lab Ink</option>
+          <option>Instax Mini 7</option><option>Instax Mini 8</option><option>Instax Mini 9</option>
+          <option>Instax Mini 10</option><option>Instax Mini 11</option><option>Instax Mini 12</option>
+          <option>Instax Mini 13</option><option>Instax Link 1</option><option>Instax Link 2</option>
+          <option>Instax Link 3</option><option>Kodak Mini 2</option><option>Kodak Mini 3</option>
+          <option>Kodak Step Printer</option><option>Kodak Dock Printer</option>
+          <option>Kodak Cartucho Tinta</option><option>Instax Ink Cartridge</option>
+          <option>Polaroid Go Ink</option><option>Polaroid Lab Ink</option>
         </datalist>
         <div style="margin-top:8px;"><label>Estado</label><select id="f_condicao" class="form-input"><option value="funcionando">👍 Funcionando</option><option value="consertar">🔧 Consertar</option><option value="apenas_para_pecas">⚙️ Peças</option><option value="aguardando_pecas">⏳ Aguardando</option></select></div>
-        
-        <!-- NOVOS CAMPOS PLATAFORMA/VINTED (NOVO) -->
+
         <div style="margin-top:8px;">
           <label>Plataforma</label>
           <select id="f_plataforma" class="form-input" onchange="toggleVintedFields()">
             <option value="">Nenhuma</option>
-            <option value="vinted">💜 Vinted</option>
+            <option value="vinted">Vinted</option>
             <option value="ebay">🔵 eBay</option>
             <option value="facebook">📘 Facebook</option>
           </select>
@@ -434,7 +426,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
         <div id="vintedFieldsForm" style="display:none; margin-top:8px; background:#f3e8ff; border-radius:10px; padding:12px;">
           <label>Valor líquido Vinted (£)</label>
           <input type="text" inputmode="decimal" id="f_valorVinted" class="form-input" value="0,00" onfocus="this.select()">
-          <div style="font-size:0.65rem; color:#94a3b8; margin-top:4px;">💡 Vinted fica com ~5% + £0.70</div>
+          <div style="font-size:0.65rem; color:#94a3b8; margin-top:4px;">Vinted fica com ~5% + £0.70</div>
           <div style="margin-top:8px;">
             <label>Status pagamento</label>
             <select id="f_statusPagamento" class="form-input">
@@ -444,8 +436,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
             </select>
           </div>
         </div>
-        
-        <!-- DATA DA COMPRA (visível apenas no modo compra) -->
+
         <div id="dataCompraGroup" style="margin-top: 8px; display: none;">
           <label>Data da compra</label>
           <input type="date" id="f_dataCompra" class="form-input">
@@ -456,7 +447,6 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
           <div id="freteGroup"><label>Frete (£)</label><input type="text" inputmode="decimal" id="f_frete" class="form-input" value="0,00" onfocus="this.select()"></div>
         </div>
 
-        <!-- CAMPOS PARA COMPRA EM LOTE (visíveis apenas no modo compra) -->
         <div id="loteGroup" style="margin-top: 12px; display: none;">
           <label>Quantidade (unidades)</label>
           <input type="number" id="f_quantidade" class="form-input" value="1" min="1" step="1">
@@ -466,7 +456,6 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
           <div class="item-meta">Se marcado, o valor de compra+frete será dividido igualmente pela quantidade.</div>
         </div>
 
-        <!-- CAMPO ORIGEM DO DINHEIRO (visível apenas nos modos Compra e Estoque) -->
         <div id="origemGroup" style="margin-top: 12px; display: block;">
           <label>Origem do dinheiro *</label>
           <select id="f_origem" class="form-input">
@@ -497,7 +486,6 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
     <div class="nav-item" data-tab="form"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Adicionar</div>
     <div class="nav-item" data-tab="vendidos"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Vendidos</div>
     <div class="nav-item" data-tab="insumos"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Insumos</div>
-    <!-- NOVO BOTÃO VINTED -->
     <div class="nav-item" data-tab="vinted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Vinted</div>
   </div>
 
@@ -511,32 +499,50 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
     </div>
   </div>
 
-  <!-- MODAL INSUMO -->
+  <!-- MODAL INSUMO (ADICIONAR/EDITAR) -->
   <div class="modal-overlay" id="insumoModal">
     <div class="modal-box">
-      <div class="card-title">Adicionar Insumo <span style="float:right; cursor:pointer;" onclick="closeInsumoModal()">✕</span></div>
-      <select id="ins_tipo" class="form-input"><option>caixas</option><option>fita</option><option>plastico_bolha</option></select>
+      <div class="card-title"><span id="insumoModalTitle">Adicionar Insumo</span> <span style="cursor:pointer;" onclick="closeInsumoModal()">✕</span></div>
+      <div style="margin-bottom:8px;"><label>Tipo</label><select id="ins_tipo" class="form-input"><option>caixas</option><option>fita</option><option>plastico_bolha</option></select></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-        <input id="ins_qtd" placeholder="Qtd" class="form-input" onfocus="this.select()">
-        <input id="ins_valor" placeholder="Valor total (£)" class="form-input" inputmode="decimal" onfocus="this.select()">
+        <div><label>Qtd</label><input id="ins_qtd" class="form-input" inputmode="numeric" onfocus="this.select()"></div>
+        <div><label>Valor total (£)</label><input id="ins_valor" class="form-input" inputmode="decimal" onfocus="this.select()"></div>
       </div>
-      <button class="save-btn" onclick="adicionarInsumo()">Salvar</button>
+      <div style="margin-top:8px;"><label>Observação</label><textarea id="ins_obs" class="form-input" rows="2"></textarea></div>
+      <button class="save-btn" onclick="salvarInsumo()">Salvar</button>
     </div>
   </div>
+
+  <!-- MODAL EDITAR VINTED ITEM -->
+  <div class="modal-overlay" id="vintedEditModal">
+    <div class="modal-box">
+      <div class="card-title">Editar item Vinted <span style="float:right; cursor:pointer;" onclick="fecharModalVintedEdit()">✕</span></div>
+      <input type="hidden" id="vintedEdit_id">
+      <div style="margin-bottom:8px;"><label>Valor líquido Vinted (£)</label><input type="text" inputmode="decimal" id="vintedEdit_valor" class="form-input" onfocus="this.select()"></div>
+      <div style="margin-bottom:8px;"><label>Status pagamento</label>
+        <select id="vintedEdit_status" class="form-input">
+          <option value="para_enviar">📬 Para enviar</option>
+          <option value="enviado">🔵 Enviado</option>
+          <option value="recebido">✅ Recebido</option>
+        </select>
+      </div>
+      <button class="save-btn" onclick="salvarVintedEdit()">💾 Salvar</button>
+      <button class="action-btn btn-gray" style="width:100%; margin-top:8px;" onclick="fecharModalVintedEdit()">Cancelar</button>
+    </div>
+  </div>
+
   <div id="toast">✓</div>
 </div>
 
 <script>
-// ======================= FUNÇÕES AUXILIARES PARA VÍRGULA =======================
+// ======================= AUXILIARES =======================
 function parseDecimalComVirgula(valorStr) {
   if (!valorStr) return 0;
-  let str = valorStr.toString().trim().replace(/\./g, '');
-  str = str.replace(',', '.');
+  let str = valorStr.toString().trim().replace(/\./g, '').replace(',', '.');
   let num = parseFloat(str);
   return isNaN(num) ? 0 : num;
 }
 function formatarComVirgula(numero) {
-  if (numero === undefined || numero === null) numero = 0;
   let valor = parseFloat(numero);
   if (isNaN(valor)) valor = 0;
   return valor.toFixed(2).replace('.', ',');
@@ -565,6 +571,7 @@ let stockFilter = 'todos';
 let chartPeriod = '1_mes';
 let lineChart = null, donutChart = null, financeDonutChart = null;
 let pendingVendaId = null;
+let editingInsumoId = null;
 
 function loadData() {
   try {
@@ -581,7 +588,6 @@ function loadData() {
     if(!i.dataCompra) i.dataCompra = i.dataCriacao.split('T')[0];
     if(i.status === 'vendido' && !i.dataVenda) i.dataVenda = new Date().toISOString();
     if(i.origemDinheiro === undefined) i.origemDinheiro = 'externo';
-    // NOVOS CAMPOS VINTED
     i.plataforma = i.plataforma || '';
     i.statusPagamento = i.statusPagamento || '';
     i.dataEnvio = i.dataEnvio || null;
@@ -599,10 +605,7 @@ function calcularItem(i) {
   i.investimento = (i.compra || 0) + (i.frete || 0) + (i.insumosCusto || 0);
   return i;
 }
-function fmtMoney(v) { 
-  let num = parseFloat(v) || 0;
-  return '£' + formatarComVirgula(num);
-}
+function fmtMoney(v) { return '£' + formatarComVirgula(parseFloat(v) || 0); }
 function fmtDate(iso) { if(!iso) return '—'; const d = new Date(iso); return `${d.getDate().toString().padStart(2,'0')}/${(d.getMonth()+1).toString().padStart(2,'0')}/${d.getFullYear()}`; }
 function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
 
@@ -613,37 +616,26 @@ function getStats() {
   const mesAnt = new Date(hoje.getFullYear(), hoje.getMonth()-1, 1);
   const mesAntKey = mesAnt.getFullYear()+'-'+String(mesAnt.getMonth()+1).padStart(2,'0');
   let lucroMes=0, lucroMesAnt=0, lucroTotal=0;
-  let totalInvestidoExterno = 0;
-  let totalReinvestido = 0;
-  let qtdEstoque=0, qtdCaminho=0, qtdVendido=0, itensPrejuizo=0, itensParados=0;
+  let totalInvestidoExterno=0, totalReinvestido=0;
+  let qtdEstoque=0, qtdCaminho=0, qtdVendido=0;
   let somaDias=0, countDias=0;
   const estadoCounts = { consertar:0, apenas_para_pecas:0, consertado_funcionando:0, funcionando:0, aguardando_pecas:0 };
-  // Para o gráfico financeiro
-  let valorEmEstoque = 0, valorEmVendidos = 0, valorEmCaminho = 0;
+  let valorEmEstoque=0, valorEmVendidos=0, valorEmCaminho=0;
 
   items.forEach(i => {
     if(i.status === 'vendido') lucroTotal += i.lucro;
     const investItem = i.investimento;
-    if(i.origemDinheiro === 'externo') {
-      totalInvestidoExterno += investItem;
-    } else if(i.origemDinheiro === 'reinvestimento') {
-      totalReinvestido += investItem;
-    }
-    
+    if(i.origemDinheiro === 'externo') totalInvestidoExterno += investItem;
+    else if(i.origemDinheiro === 'reinvestimento') totalReinvestido += investItem;
+
     if(i.status === 'estoque') qtdEstoque += (i.quantidade||1);
     if(i.status === 'a_caminho') qtdCaminho += (i.quantidade||1);
     if(i.status === 'vendido') qtdVendido += (i.quantidade||1);
-    
-    // Distribuição financeira
+
     if(i.status === 'estoque') valorEmEstoque += i.investimento;
     if(i.status === 'a_caminho') valorEmCaminho += i.investimento;
     if(i.status === 'vendido') valorEmVendidos += (i.venda || 0);
-    
-    if(i.lucro <= 0 && i.status !== 'vendido') itensPrejuizo++;
-    if(i.status !== 'vendido') {
-      const diasParado = (new Date() - new Date(i.dataCriacao))/(1000*3600*24);
-      if(diasParado > 14) itensParados++;
-    }
+
     if(i.status === 'vendido' && i.dataVenda) {
       if(i.dataVenda.startsWith(mesKey)) lucroMes += i.lucro;
       if(i.dataVenda.startsWith(mesAntKey)) lucroMesAnt += i.lucro;
@@ -656,15 +648,32 @@ function getStats() {
       estadoCounts[i.condicao] += (i.quantidade||1);
     }
   });
+
+  // Itens problemáticos: apenas estoque (não a_caminho), lucro <= 0 OU parados > 14 dias
+  let itensPrejuizo = 0, itensParados = 0;
+  items.forEach(i => {
+    if(i.status === 'estoque') {
+      if(i.lucro <= 0) itensPrejuizo++;
+      const diasParado = (new Date() - new Date(i.dataCriacao))/(1000*3600*24);
+      if(diasParado > 14) itensParados++;
+    }
+    // A caminho: só conta como parado se > 14 dias (e lucro < 10 para sinalizar)
+    if(i.status === 'a_caminho') {
+      const diasParado = (new Date() - new Date(i.dataCriacao))/(1000*3600*24);
+      if(diasParado > 14) itensParados++;
+    }
+  });
+
   const avgRepair = countDias ? (somaDias/countDias).toFixed(1) : 0;
   const soldTotal = items.filter(i=>i.status==='vendido');
   const ticketMedio = soldTotal.length ? soldTotal.reduce((s,i)=>s+(i.venda||0),0)/soldTotal.length : 0;
   const roi = totalInvestidoExterno > 0 ? (lucroTotal/totalInvestidoExterno*100) : 0;
   const vsAnterior = lucroMesAnt !== 0 ? ((lucroMes - lucroMesAnt)/Math.abs(lucroMesAnt)*100) : 0;
   const saldoReinvestimento = Math.max(0, lucroTotal - totalReinvestido);
+
   return { lucroMes, vsAnterior, lucroTotal, totalInvestidoExterno, totalReinvestido, saldoReinvestimento,
-           qtdEstoque, qtdCaminho, qtdVendido, itensPrejuizo, itensParados, avgRepair, ticketMedio, roi, estadoCounts, 
-           totalAtivos: qtdEstoque+qtdCaminho, valorEmEstoque, valorEmVendidos, valorEmCaminho };
+           qtdEstoque, qtdCaminho, qtdVendido, itensPrejuizo, itensParados, avgRepair, ticketMedio, roi,
+           estadoCounts, totalAtivos: qtdEstoque+qtdCaminho, valorEmEstoque, valorEmVendidos, valorEmCaminho };
 }
 
 function getMonthlyProfitData(months) {
@@ -694,7 +703,6 @@ function getDailyProfitCurrentMonth() {
   }
   return { labels, values };
 }
-
 function getTopProducts(n=5) {
   const map = new Map();
   items.filter(i=>i.status==='vendido').forEach(i => {
@@ -706,8 +714,9 @@ function getTopProducts(n=5) {
 }
 
 // ======================= PRODUTOS PROBLEMÁTICOS =======================
+// Apenas itens em ESTOQUE (não a_caminho), com lucro <= 0 OU tempo médio de venda > 14 dias
 function getBadProducts() {
-  const produtos = new Map(); // key: nome -> { totalLucro, count, somaDiasVenda, countVendas }
+  const produtos = new Map();
   items.forEach(item => {
     if (!produtos.has(item.nome)) {
       produtos.set(item.nome, { totalLucro: 0, count: 0, somaDiasVenda: 0, countVendas: 0 });
@@ -718,25 +727,18 @@ function getBadProducts() {
       p.count++;
       if (item.dataCriacao && item.dataVenda) {
         const dias = (new Date(item.dataVenda) - new Date(item.dataCriacao)) / (1000*3600*24);
-        if (dias >= 0) {
-          p.somaDiasVenda += dias;
-          p.countVendas++;
-        }
+        if (dias >= 0) { p.somaDiasVenda += dias; p.countVendas++; }
       }
     }
   });
   const result = [];
   for (let [nome, dados] of produtos.entries()) {
-    const lucroMedio = dados.count ? dados.totalLucro / dados.count : 0;
+    // Só mostrar se tem vendas registradas
+    if (dados.count === 0) continue;
+    const lucroMedio = dados.totalLucro / dados.count;
     const tempoMedioVenda = dados.countVendas ? dados.somaDiasVenda / dados.countVendas : 0;
     if (lucroMedio <= 0 || tempoMedioVenda > 14) {
-      result.push({
-        nome: nome,
-        lucroMedio: lucroMedio,
-        vezesPrejuizo: dados.count, // simplificado: total de vendas com lucro <=0 já é coberto pelo lucroMedio
-        tempoMedioVenda: tempoMedioVenda,
-        alerta: '⚠️ Produto não recomendado'
-      });
+      result.push({ nome, lucroMedio, vezesPrejuizo: dados.count, tempoMedioVenda, alerta: '⚠️ Produto não recomendado' });
     }
   }
   return result;
@@ -744,25 +746,18 @@ function getBadProducts() {
 
 // ======================= LUCRO POTENCIAL =======================
 function getLucroPotencial() {
-  // Calcular média de venda por produto (apenas itens vendidos)
   const mediaVendaPorProduto = new Map();
   items.filter(i => i.status === 'vendido' && i.venda > 0).forEach(i => {
-    if (!mediaVendaPorProduto.has(i.nome)) {
-      mediaVendaPorProduto.set(i.nome, { soma: 0, count: 0 });
-    }
+    if (!mediaVendaPorProduto.has(i.nome)) mediaVendaPorProduto.set(i.nome, { soma: 0, count: 0 });
     const d = mediaVendaPorProduto.get(i.nome);
-    d.soma += i.venda;
-    d.count++;
+    d.soma += i.venda; d.count++;
   });
-  // Calcular lucro potencial para cada item em estoque
   let totalPotencial = 0;
   items.filter(i => i.status === 'estoque').forEach(i => {
     let precoEstimado = 0;
     if (mediaVendaPorProduto.has(i.nome)) {
       const media = mediaVendaPorProduto.get(i.nome);
       precoEstimado = media.soma / media.count;
-    } else {
-      precoEstimado = 0; // sem histórico, projeção zero
     }
     const lucroPotencialItem = precoEstimado - i.compra - i.frete - i.insumosCusto;
     if (lucroPotencialItem > 0) totalPotencial += lucroPotencialItem;
@@ -775,61 +770,59 @@ function renderDashboard() {
   const s = getStats();
   const kpiData = [
     {icon:'💰',bg:'var(--green-lt)',color:'var(--green)',label:'Lucro do mês',value:fmtMoney(s.lucroMes), sub:(s.vsAnterior>=0?'↑':'↓')+' '+Math.abs(s.vsAnterior).toFixed(0)+'%'},
-    {icon:'🏆',bg:'var(--purple-lt)',color:'var(--purple)',label:'Lucro total',value:fmtMoney(s.lucroTotal),sub:'Apenas vendidos'},
-    {icon:'📦',bg:'var(--blue-lt)',color:'var(--blue)',label:'Investimento externo',value:fmtMoney(s.totalInvestidoExterno),sub:'Dinheiro novo aplicado'},
-    {icon:'🔄',bg:'var(--orange-lt)',color:'var(--orange)',label:'Reinvestimento',value:fmtMoney(s.totalReinvestido),sub:'Lucro reaproveitado'},
+    {icon:'🏆',bg:'#ede9fe',color:'var(--purple)',label:'Lucro total',value:fmtMoney(s.lucroTotal),sub:'Apenas vendidos'},
+    {icon:'📦',bg:'#dbeafe',color:'var(--blue)',label:'Investimento externo',value:fmtMoney(s.totalInvestidoExterno),sub:'Dinheiro novo aplicado'},
+    {icon:'🔄',bg:'#fef3c7',color:'var(--orange)',label:'Reinvestimento',value:fmtMoney(s.totalReinvestido),sub:'Lucro reaproveitado'},
     {icon:'📊',bg:'var(--green-lt)',color:'var(--green)',label:'Itens ativos',value:s.totalAtivos,sub:'Estoque + a caminho'}
   ];
   document.getElementById('kpi-grid').innerHTML = kpiData.map(k => `<div class="kpi"><div class="kpi-icon" style="background:${k.bg}">${k.icon}</div><div class="kpi-label">${k.label}</div><div class="kpi-value" style="color:${k.color}">${k.value}</div><div class="kpi-sub">${k.sub}</div></div>`).join('');
-  
+
   document.getElementById('reinvestLucroTotal').innerHTML = fmtMoney(s.lucroTotal);
   document.getElementById('reinvestTotalGasto').innerHTML = fmtMoney(s.totalReinvestido);
   document.getElementById('reinvestSaldo').innerHTML = fmtMoney(s.saldoReinvestimento);
-  
-  // Lucro potencial
-  const lucroPotencialTotal = getLucroPotencial();
+
   document.getElementById('lucroAtual').innerHTML = fmtMoney(s.lucroTotal);
-  document.getElementById('lucroPotencial').innerHTML = fmtMoney(lucroPotencialTotal);
-  
-  // Produtos problemáticos
+  document.getElementById('lucroPotencial').innerHTML = fmtMoney(getLucroPotencial());
+
+  // Produtos problemáticos (baseado em histórico de vendas, não em itens a caminho)
   const bad = getBadProducts();
-  if (bad.length) {
-    document.getElementById('badProductsList').innerHTML = bad.map(p => `
-      <div style="padding: 6px 0; border-bottom: 1px solid var(--border);">
-        <div><span style="font-weight:700;">${p.alerta}</span> ${p.nome}</div>
-        <div class="item-meta">Lucro médio: ${fmtMoney(p.lucroMedio)} | Tempo médio venda: ${p.tempoMedioVenda.toFixed(1)} dias | Vendas: ${p.vezesPrejuizo}</div>
-      </div>
-    `).join('');
-  } else {
-    document.getElementById('badProductsList').innerHTML = '<div class="empty-sub">✅ Nenhum produto problemático detectado</div>';
-  }
-  
+  document.getElementById('badProductsList').innerHTML = bad.length
+    ? bad.map(p => `<div style="padding: 6px 0; border-bottom: 1px solid var(--border);"><div><span style="font-weight:700;">${p.alerta}</span> ${p.nome}</div><div class="item-meta">Lucro médio: ${fmtMoney(p.lucroMedio)} | Tempo médio venda: ${p.tempoMedioVenda.toFixed(1)} dias | Vendas: ${p.vezesPrejuizo}</div></div>`).join('')
+    : '<div class="empty-sub">Nenhum produto problemático detectado</div>';
+
   const lowIns = insumos.filter(i=>i.qtd<10).length;
   document.getElementById('alert-strip').innerHTML = `
-    <div class="alert-card red" onclick="goTab('itens'); itemFilter='prejuizo'; renderItemsList();"><span>⚠️</span><div><div class="card-title" style="margin:0;">${s.itensPrejuizo} itens sem lucro</div><div class="item-meta">Revise custos</div></div></div>
-    <div class="alert-card orange" onclick="goTab('itens'); itemFilter='parados'; renderItemsList();"><span>⏰</span><div><div class="card-title" style="margin:0;">${s.itensParados} itens parados</div><div class="item-meta">+14 dias no estoque</div></div></div>
-    <div class="alert-card blue" onclick="goTab('insumos')"><span>📦</span><div><div class="card-title" style="margin:0;">Estoque baixo</div><div class="item-meta">${lowIns} insumos com pouca quantidade</div></div></div>`;
-  
+    <div class="alert-card" style="border-color:var(--red)" onclick="goTab('itens'); itemFilter='prejuizo'; renderItemsList();">
+      <span>⚠️</span><div><div class="card-title" style="margin:0;">${s.itensPrejuizo} itens sem lucro (estoque)</div><div class="item-meta">Revise custos</div></div>
+    </div>
+    <div class="alert-card" style="border-color:var(--orange)" onclick="goTab('itens'); itemFilter='parados'; renderItemsList();">
+      <span>⏰</span><div><div class="card-title" style="margin:0;">${s.itensParados} itens parados</div><div class="item-meta">+14 dias sem vender</div></div>
+    </div>
+    <div class="alert-card" style="border-color:var(--blue)" onclick="goTab('insumos')">
+      <span>📦</span><div><div class="card-title" style="margin:0;">Estoque baixo</div><div class="item-meta">${lowIns} insumos com pouca quantidade</div></div>
+    </div>`;
+
   const tops = getTopProducts(5);
-  document.getElementById('topProductsBody').innerHTML = tops.map(p => `<tr><td><div style="display:flex; gap:6px;"><div class="prod-thumb">📸</div>${p.nome}</div></td><td style="text-align:right">${p.count}</td><td style="text-align:right" class="profit-pos">${fmtMoney(p.lucro)}</td>`).join('') || '<tr><td colspan="3" class="empty-sub">Sem vendas</td></tr>';
+  document.getElementById('topProductsBody').innerHTML = tops.map(p => `<tr><td>${p.nome}</td><td style="text-align:right">${p.count}</td><td style="text-align:right" class="profit-pos">${fmtMoney(p.lucro)}</td></tr>`).join('') || '<tr><td colspan="3" class="empty-sub">Sem vendas</td></tr>';
+
   const recent = items.filter(i=>i.status==='vendido').sort((a,b)=>new Date(b.dataVenda)-new Date(a.dataVenda)).slice(0,5);
-  document.getElementById('recentSalesBody').innerHTML = recent.map(i => `<tr><td>${i.nome}</td><td>${fmtDate(i.dataVenda)}</td><td class="profit-pos" style="text-align:right">${fmtMoney(i.lucro)}</td>`).join('') || '<tr><td colspan="3">Sem vendas</td></tr>';
-  
+  document.getElementById('recentSalesBody').innerHTML = recent.map(i => `<tr><td>${i.nome}</td><td>${fmtDate(i.dataVenda)}</td><td class="profit-pos" style="text-align:right">${fmtMoney(i.lucro)}</td></tr>`).join('') || '<tr><td colspan="3">Sem vendas</td></tr>';
+
   document.getElementById('summaryPanel').innerHTML = `
     <div class="summary-row"><span>Lucro do mês</span><span>${fmtMoney(s.lucroMes)}</span></div>
     <div class="summary-row"><span>Lucro total</span><span>${fmtMoney(s.lucroTotal)}</span></div>
     <div class="summary-row"><span>Investimento externo</span><span>${fmtMoney(s.totalInvestidoExterno)}</span></div>
     <div class="summary-row"><span>Reinvestimento</span><span>${fmtMoney(s.totalReinvestido)}</span></div>
-    <div class="summary-row"><span>Retorno (ROI sobre externo)</span><span>${s.roi.toFixed(1)}%</span></div>
+    <div class="summary-row"><span>ROI sobre externo</span><span>${s.roi.toFixed(1)}%</span></div>
     <div class="summary-row"><span>Ticket médio</span><span>${fmtMoney(s.ticketMedio)}</span></div>`;
   document.getElementById('avgRepairDays').innerHTML = s.avgRepair + ' dias';
-  
+
   const estadoConfig = [
     {key:'consertar',label:'Consertar',color:'var(--orange)'},
     {key:'apenas_para_pecas',label:'Peças',color:'var(--red)'},
     {key:'consertado_funcionando',label:'Consertado',color:'var(--green)'},
     {key:'funcionando',label:'Funcionando',color:'var(--blue)'},
-    {key:'aguardando_pecas',label:'Aguardando',color:'var(--textmute)'}
+    {key:'aguardando_pecas',label:'Aguardando',color:'#94a3b8'}
   ];
   const totalEC = Object.values(s.estadoCounts).reduce((a,b)=>a+b,0)||1;
   document.getElementById('estadosPanel').innerHTML = estadoConfig.map(e => `
@@ -838,11 +831,11 @@ function renderDashboard() {
       <div class="estado-bar-wrap"><div class="estado-bar" style="width:${((s.estadoCounts[e.key]||0)/totalEC*100).toFixed(0)}%;background:${e.color}"></div></div>
       <span>${s.estadoCounts[e.key]||0}</span>
     </div>`).join('');
-  
+
   renderLineChart();
   renderDonutChart(s);
   renderFinanceDonut(s);
-  renderVintedWidget(); // NOVO widget no dashboard
+  renderVintedWidget();
 }
 
 function renderLineChart() {
@@ -872,72 +865,278 @@ function renderFinanceDonut(s) {
   if(financeDonutChart) financeDonutChart.destroy();
   financeDonutChart = new Chart(ctx, {
     type:'doughnut',
-    data:{ labels:['Em estoque (investido)', 'A caminho (investido)', 'Vendidos (faturamento)'], datasets:[{ data:[s.valorEmEstoque, s.valorEmCaminho, s.valorEmVendidos], backgroundColor:['#3b82f6','#f59e0b','#22c55e'] }] },
+    data:{ labels:['Em estoque','A caminho','Faturamento vendidos'], datasets:[{ data:[s.valorEmEstoque, s.valorEmCaminho, s.valorEmVendidos], backgroundColor:['#3b82f6','#f59e0b','#22c55e'] }] },
     options:{ cutout:'60%', plugins:{legend:{display:false}} }
   });
   document.getElementById('financeLegend').innerHTML = `
     <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div><span>Estoque:</span><span style="margin-left:auto">${fmtMoney(s.valorEmEstoque)}</span></div>
     <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div><span>A caminho:</span><span style="margin-left:auto">${fmtMoney(s.valorEmCaminho)}</span></div>
-    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div><span>Vendidos (faturamento):</span><span style="margin-left:auto">${fmtMoney(s.valorEmVendidos)}</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div><span>Vendidos:</span><span style="margin-left:auto">${fmtMoney(s.valorEmVendidos)}</span></div>
   `;
 }
 
-// ======================= ITENS E FORMULÁRIO (COM LOTE) =======================
+// ======================= ITENS =======================
 function renderItemsList() {
   let filtered = [...items];
   if(itemFilter === 'lucro_alto') filtered = filtered.filter(i=>i.lucro>20);
   else if(itemFilter === 'lucro_baixo') filtered = filtered.filter(i=>i.lucro>0 && i.lucro<=10);
-  else if(itemFilter === 'prejuizo') filtered = filtered.filter(i=>i.lucro<=0);
-  else if(itemFilter === 'parados') filtered = filtered.filter(i=> i.status!=='vendido' && (new Date()-new Date(i.dataCriacao))/(1000*3600*24)>14);
+  else if(itemFilter === 'prejuizo') filtered = filtered.filter(i=>i.lucro<=0 && i.status==='estoque');
+  else if(itemFilter === 'parados') filtered = filtered.filter(i=> {
+    if(i.status === 'vendido') return false;
+    const dias = (new Date()-new Date(i.dataCriacao))/(1000*3600*24);
+    return dias > 14;
+  });
   else if(itemFilter === 'consertar') filtered = filtered.filter(i=>i.condicao==='consertar');
   else if(itemFilter === 'funcionando') filtered = filtered.filter(i=>i.condicao==='funcionando');
-  document.getElementById('itemsListContainer').innerHTML = filtered.length ? filtered.map(i=>itemCardHTML(i)).join('') : '<div class="empty">🔍 Nenhum item com este filtro</div>';
+  document.getElementById('itemsListContainer').innerHTML = filtered.length ? filtered.map(i=>itemCardHTML(i)).join('') : '<div class="empty">Nenhum item com este filtro</div>';
 }
+
 function itemCardHTML(i) {
   const statusMap = { a_caminho:{label:'A caminho',cls:'badge-yellow'}, estoque:{label:'Estoque',cls:'badge-blue'}, vendido:{label:'Vendido',cls:'badge-green'} };
   const st = statusMap[i.status] || {label:i.status, cls:'badge-gray'};
-  const isParado = i.status!=='vendido' && (new Date()-new Date(i.dataCriacao))/(1000*3600*24)>14;
+  const diasNoEstoque = (new Date()-new Date(i.dataCriacao))/(1000*3600*24);
+
+  // Só mostra badge de parado se NÃO for vendido e >14 dias
+  const isParado = i.status !== 'vendido' && diasNoEstoque > 14;
+  // Badge de lucro baixo: apenas estoque (não a_caminho) ou vendidos com lucro < 10
+  const isLucroBaixo = i.status === 'estoque' && i.lucro < 10 && i.lucro >= 0;
+  const isPrejuizo = i.status === 'estoque' && i.lucro < 0;
+
   let actionBtns = '';
   if(i.status === 'a_caminho') {
     actionBtns = `<button class="action-btn btn-blue" onclick="mudarStatus(${i.id},'estoque')">📦 Estoque</button>
-                  <button class="action-btn btn-green" onclick="abrirModalVenda(${i.id})">✅ Vender</button>`;
+                  <button class="action-btn btn-green" onclick="abrirModalVenda(${i.id})">Vender</button>`;
   } else if(i.status === 'estoque') {
-    actionBtns = `<button class="action-btn btn-green" onclick="abrirModalVenda(${i.id})">✅ Vender</button>
+    actionBtns = `<button class="action-btn btn-green" onclick="abrirModalVenda(${i.id})">Vender</button>
                   <button class="action-btn btn-gray" onclick="mudarStatus(${i.id},'a_caminho')">🚚 A caminho</button>`;
   } else if(i.status === 'vendido') {
     actionBtns = `<button class="action-btn btn-gray" onclick="mudarStatus(${i.id},'estoque')">↩️ Devolver</button>`;
   }
-  // Botões específicos Vinted
+
+  // Botões Vinted
   let vintedActions = '';
   if(i.plataforma === 'vinted' && i.status === 'vendido') {
     if(i.statusPagamento === 'para_enviar') {
       vintedActions = `<button class="action-btn btn-purple" onclick="marcarEnviado(${i.id})">📦 Marcar enviado</button>`;
     } else if(i.statusPagamento === 'enviado') {
-      vintedActions = `<button class="action-btn btn-green" onclick="marcarRecebido(${i.id})">✅ Dinheiro recebido</button>`;
+      vintedActions = `<button class="action-btn btn-green" onclick="marcarRecebido(${i.id})">✅ Recebido</button>`;
     } else if(i.statusPagamento === 'recebido') {
-      vintedActions = `<span class="badge badge-green">💰 Recebido</span>`;
+      vintedActions = `<span class="badge badge-green">Recebido</span>`;
     }
   }
+
   const origemIcon = i.origemDinheiro === 'externo' ? '💰' : '🔄';
   const origemLabel = i.origemDinheiro === 'externo' ? 'Externo' : 'Reinvestimento';
-  const plataformaIcon = i.plataforma === 'vinted' ? '💜 Vinted' : (i.plataforma === 'ebay' ? '🔵 eBay' : (i.plataforma === 'facebook' ? '📘 Facebook' : ''));
-  return `<div class="item-card"><div class="item-thumb">${i.foto?`<img src="${i.foto}" width="48" height="48" style="object-fit:cover; border-radius:10px;">`:'📦'}</div><div class="item-body"><div><span class="item-name">${i.nome}</span> <span class="badge ${st.cls}">${st.label}</span> ${plataformaIcon ? `<span class="badge badge-purple">${plataformaIcon}</span>` : ''}</div><div class="item-meta">Compra: ${fmtMoney(i.compra)} · Frete: ${fmtMoney(i.frete)} · Venda: ${fmtMoney(i.venda)}</div><div class="item-meta">Data compra: ${fmtDate(i.dataCompra)} · Origem: ${origemIcon} ${origemLabel}</div><div class="item-meta">Lucro: <strong style="color:${i.lucro>=0?'var(--green)':'var(--red)'}">${fmtMoney(i.lucro)}</strong></div>${i.plataforma === 'vinted' && i.valorVinted ? `<div class="item-meta">💜 Líquido Vinted: ${fmtMoney(i.valorVinted)}</div>` : ''}${i.observacao?`<div class="item-meta">📝 ${i.observacao}</div>`:''}${isParado?`<span class="badge badge-red">⏰ Parado +14d</span>`:''}<div class="item-actions">${actionBtns} ${vintedActions} <button class="action-btn btn-gray" onclick="editItemById(${i.id})">✏️ Editar</button><button class="action-btn btn-red" onclick="deleteItemById(${i.id})">🗑️</button></div></div></div>`;
+  const plataformaLabel = i.plataforma === 'vinted' ? 'Vinted' : (i.plataforma === 'ebay' ? '🔵 eBay' : (i.plataforma === 'facebook' ? '📘 Facebook' : ''));
+
+  return `<div class="item-card">
+    <div class="item-thumb">${i.foto?`<img src="${i.foto}" width="48" height="48" style="object-fit:cover; border-radius:10px;">`:'📦'}</div>
+    <div class="item-body">
+      <div>
+        <span class="item-name">${i.nome}</span>
+        <span class="badge ${st.cls}">${st.label}</span>
+        ${plataformaLabel ? `<span class="badge badge-purple">${plataformaLabel}</span>` : ''}
+        ${isParado ? `<span class="badge badge-red">⏰ +14d</span>` : ''}
+        ${isPrejuizo ? `<span class="badge badge-red">Prejuízo</span>` : ''}
+        ${isLucroBaixo ? `<span class="badge badge-yellow">Lucro baixo</span>` : ''}
+      </div>
+      <div class="item-meta">Compra: ${fmtMoney(i.compra)} · Frete: ${fmtMoney(i.frete)} · Venda: ${fmtMoney(i.venda)}</div>
+      <div class="item-meta">Data compra: ${fmtDate(i.dataCompra)} · Origem: ${origemIcon} ${origemLabel}</div>
+      <div class="item-meta">Lucro: <strong style="color:${i.lucro>=0?'var(--green)':'var(--red)'}">${fmtMoney(i.lucro)}</strong></div>
+      ${i.plataforma === 'vinted' && i.valorVinted ? `<div class="item-meta">Vinted líquido: ${fmtMoney(i.valorVinted)}</div>` : ''}
+      ${i.observacao ? `<div class="item-meta">📝 ${i.observacao}</div>` : ''}
+      <div class="item-actions">
+        ${actionBtns}
+        ${vintedActions}
+        <button class="action-btn btn-gray" onclick="editItemById(${i.id})">✏️ Editar</button>
+        <button class="action-btn btn-red" onclick="deleteItemById(${i.id})">🗑️</button>
+      </div>
+    </div>
+  </div>`;
 }
-function abrirModalVenda(id) { /* mantido igual */ pendingVendaId = id; const modal = document.getElementById('vendaModal'); const input = document.getElementById('vendaValor'); const item = items.find(i=>i.id===id); if(item && item.venda) input.value = formatarComVirgula(item.venda); else input.value = '0,00'; modal.classList.add('open'); document.getElementById('confirmarVendaBtn').onclick = () => { const valor = parseDecimalComVirgula(document.getElementById('vendaValor').value); if(isNaN(valor) || valor <= 0) { showToast('Informe um valor válido'); return; } finalizarVenda(pendingVendaId, valor); fecharModalVenda(); }; }
+
+function abrirModalVenda(id) {
+  pendingVendaId = id;
+  const modal = document.getElementById('vendaModal');
+  const input = document.getElementById('vendaValor');
+  const item = items.find(i=>i.id===id);
+  if(item && item.venda) input.value = formatarComVirgula(item.venda);
+  else input.value = '0,00';
+  modal.classList.add('open');
+  document.getElementById('confirmarVendaBtn').onclick = () => {
+    const valor = parseDecimalComVirgula(document.getElementById('vendaValor').value);
+    if(isNaN(valor) || valor <= 0) { showToast('Informe um valor válido'); return; }
+    finalizarVenda(pendingVendaId, valor);
+    fecharModalVenda();
+  };
+}
 function fecharModalVenda() { document.getElementById('vendaModal').classList.remove('open'); pendingVendaId = null; }
-function finalizarVenda(id, valor) { const idx = items.findIndex(i=>i.id===id); if(idx === -1) return; items[idx].venda = valor; items[idx].status = 'vendido'; items[idx].dataVenda = new Date().toISOString(); calcularItem(items[idx]); persist(); showToast(`Vendido! Lucro: ${fmtMoney(items[idx].lucro)}`); renderTab(currentTab); }
-function mudarStatus(id, novoStatus) { const idx = items.findIndex(i=>i.id===id); if(idx === -1) return; items[idx].status = novoStatus; if(novoStatus !== 'vendido') items[idx].dataVenda = null; calcularItem(items[idx]); persist(); showToast('Status atualizado'); renderTab(currentTab); }
-function deleteItemById(id, skipConfirm=false) { if(!skipConfirm && !confirm('Excluir permanentemente?')) return; items = items.filter(i=>i.id!==id); if(editId === id) editId = null; persist(); showToast('Item excluído'); renderTab(currentTab); }
-function editItemById(id) { const item = items.find(i=>i.id===id); if(!item) return; editId = id; if(item.status === 'a_caminho') currentMode = 'compra'; else if(item.status === 'estoque') currentMode = 'estoque'; else if(item.status === 'vendido') currentMode = 'venda'; goTab('form'); setTimeout(() => { document.querySelectorAll('.mode-tab').forEach((btn,i) => { btn.classList.toggle('active', (i===0 && currentMode==='compra') || (i===1 && currentMode==='estoque') || (i===2 && currentMode==='venda')); }); document.getElementById('f_nome').value = item.nome; document.getElementById('f_compra').value = formatarComVirgula(item.compra||0); document.getElementById('f_frete').value = formatarComVirgula(item.frete||0); document.getElementById('f_insumos').value = formatarComVirgula(item.insumosCusto||0); document.getElementById('f_venda').value = formatarComVirgula(item.venda||0); document.getElementById('f_condicao').value = item.condicao; document.getElementById('f_obs').value = item.observacao||''; document.getElementById('f_fotoBase64').value = item.foto||''; document.getElementById('fotoPreviewWrap').innerHTML = item.foto ? `<img src="${item.foto}" style="width:60px; border-radius:8px;">` : ''; document.getElementById('formDeleteBtn').style.display = 'block'; if(item.dataCompra) document.getElementById('f_dataCompra').value = item.dataCompra; if(item.quantidade !== undefined) document.getElementById('f_quantidade').value = item.quantidade; const origemSelect = document.getElementById('f_origem'); if(origemSelect) origemSelect.value = item.origemDinheiro || 'externo'; // NOVOS CAMPOS VINTED
+function finalizarVenda(id, valor) {
+  const idx = items.findIndex(i=>i.id===id);
+  if(idx === -1) return;
+  items[idx].venda = valor;
+  items[idx].status = 'vendido';
+  items[idx].dataVenda = new Date().toISOString();
+  calcularItem(items[idx]);
+  persist();
+  showToast(`Vendido! Lucro: ${fmtMoney(items[idx].lucro)}`);
+  renderTab(currentTab);
+}
+function mudarStatus(id, novoStatus) {
+  const idx = items.findIndex(i=>i.id===id);
+  if(idx === -1) return;
+  items[idx].status = novoStatus;
+  if(novoStatus !== 'vendido') items[idx].dataVenda = null;
+  calcularItem(items[idx]);
+  persist();
+  showToast('Status atualizado');
+  renderTab(currentTab);
+}
+function deleteItemById(id, skipConfirm=false) {
+  if(!skipConfirm && !confirm('Excluir permanentemente?')) return;
+  items = items.filter(i=>i.id!==id);
+  if(editId === id) editId = null;
+  persist();
+  showToast('Item excluído');
+  renderTab(currentTab);
+}
+function editItemById(id) {
+  const item = items.find(i=>i.id===id);
+  if(!item) return;
+  editId = id;
+  if(item.status === 'a_caminho') currentMode = 'compra';
+  else if(item.status === 'estoque') currentMode = 'estoque';
+  else if(item.status === 'vendido') currentMode = 'venda';
+  goTab('form');
+  setTimeout(() => {
+    document.querySelectorAll('.mode-tab').forEach((btn,i) => {
+      btn.classList.toggle('active', (i===0 && currentMode==='compra') || (i===1 && currentMode==='estoque') || (i===2 && currentMode==='venda'));
+    });
+    document.getElementById('f_nome').value = item.nome;
+    document.getElementById('f_compra').value = formatarComVirgula(item.compra||0);
+    document.getElementById('f_frete').value = formatarComVirgula(item.frete||0);
+    document.getElementById('f_insumos').value = formatarComVirgula(item.insumosCusto||0);
+    document.getElementById('f_venda').value = formatarComVirgula(item.venda||0);
+    document.getElementById('f_condicao').value = item.condicao;
+    document.getElementById('f_obs').value = item.observacao||'';
+    document.getElementById('f_fotoBase64').value = item.foto||'';
+    document.getElementById('fotoPreviewWrap').innerHTML = item.foto ? `<img src="${item.foto}" style="width:60px; border-radius:8px;">` : '';
+    document.getElementById('formDeleteBtn').style.display = 'block';
+    if(item.dataCompra) document.getElementById('f_dataCompra').value = item.dataCompra;
+    if(item.quantidade !== undefined) document.getElementById('f_quantidade').value = item.quantidade;
+    const origemSelect = document.getElementById('f_origem');
+    if(origemSelect) origemSelect.value = item.origemDinheiro || 'externo';
     document.getElementById('f_plataforma').value = item.plataforma || '';
     document.getElementById('f_valorVinted').value = formatarComVirgula(item.valorVinted || 0);
     document.getElementById('f_statusPagamento').value = item.statusPagamento || 'para_enviar';
     toggleVintedFields();
-    updateFormVisibility(); }, 10); }
-function renderEstoque() { let filtered = items.filter(i => i.status === 'estoque' || i.status === 'a_caminho'); if(stockFilter !== 'todos') filtered = filtered.filter(i => i.condicao === stockFilter); document.getElementById('stockContainer').innerHTML = filtered.length ? filtered.map(i => itemCardHTML(i)).join('') : '<div class="empty">📦 Nenhum item em estoque ou a caminho com este filtro</div>'; }
-function renderCaminho() { let filtered = items.filter(i => i.status === 'a_caminho'); document.getElementById('caminhoContainer').innerHTML = filtered.length ? filtered.map(i=>itemCardHTML(i)).join('') : '<div class="empty">🚚 Nada a caminho</div>'; }
-function renderVendidos() { const sold = items.filter(i=>i.status==='vendido').sort((a,b)=>new Date(b.dataVenda)-new Date(a.dataVenda)); const totalLucro = sold.reduce((s,i)=>s+i.lucro,0); document.getElementById('soldSummaryBar').innerHTML = `<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:center;"><div><div class="kpi-label">Total</div><div class="kpi-value">${sold.length}</div></div><div><div class="kpi-label">Lucro total</div><div class="kpi-value" style="color:var(--green)">${fmtMoney(totalLucro)}</div></div><div><div class="kpi-label">Ticket médio</div><div class="kpi-value">${sold.length?fmtMoney(sold.reduce((s,i)=>s+i.venda,0)/sold.length):'£0'}</div></div></div>`; document.getElementById('soldContainer').innerHTML = sold.map(i => `<div class="item-card"><div class="item-thumb">📸</div><div class="item-body"><div class="item-name">${i.nome}</div><div class="item-meta">Vendido em ${fmtDate(i.dataVenda)}</div><div class="item-meta">Lucro: <strong class="profit-pos">${fmtMoney(i.lucro)}</strong></div><div class="item-actions"><button class="action-btn btn-gray" onclick="editItemById(${i.id})">Editar</button><button class="action-btn btn-red" onclick="deleteItemById(${i.id})">Excluir</button></div></div></div>`).join('') || '<div class="empty">✅ Nenhuma venda registrada</div>'; }
-function renderInsumos() { let totalGasto = 0; insumos.forEach(ins => { totalGasto += ins.valorTotal || 0; }); const totalFormatado = fmtMoney(totalGasto); const summaryHtml = `<div class="card" style="margin-bottom: 14px;"><div class="card-title">💰 Total gasto em insumos</div><div style="font-size: 1.8rem; font-weight: 800; color: var(--blue);">${totalFormatado}</div><div class="item-meta">Total acumulado de todos os insumos adicionados</div></div>`; const listHtml = insumos.length ? insumos.map(ins => `<div class="card" style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${ins.tipo}</strong><br><span class="item-meta">${ins.qtd} un · Total ${fmtMoney(ins.valorTotal)} · Unidade ${fmtMoney(ins.valorTotal/ins.qtd)}</span></div><button class="action-btn btn-red" onclick="removerInsumo(${ins.id})">Remover</button></div>`).join('') : '<div class="empty">📦 Nenhum insumo cadastrado</div>'; document.getElementById('insumosContainer').innerHTML = summaryHtml + listHtml; }
+    updateFormVisibility();
+  }, 10);
+}
+
+function renderEstoque() {
+  let filtered = items.filter(i => i.status === 'estoque' || i.status === 'a_caminho');
+  if(stockFilter !== 'todos') filtered = filtered.filter(i => i.condicao === stockFilter);
+  document.getElementById('stockContainer').innerHTML = filtered.length ? filtered.map(i => itemCardHTML(i)).join('') : '<div class="empty">📦 Nenhum item com este filtro</div>';
+}
+function renderCaminho() {
+  let filtered = items.filter(i => i.status === 'a_caminho');
+  document.getElementById('caminhoContainer').innerHTML = filtered.length ? filtered.map(i=>itemCardHTML(i)).join('') : '<div class="empty">🚚 Nada a caminho</div>';
+}
+function renderVendidos() {
+  const sold = items.filter(i=>i.status==='vendido').sort((a,b)=>new Date(b.dataVenda)-new Date(a.dataVenda));
+  const totalLucro = sold.reduce((s,i)=>s+i.lucro,0);
+  document.getElementById('soldSummaryBar').innerHTML = `<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:center;">
+    <div><div class="kpi-label">Total</div><div class="kpi-value">${sold.length}</div></div>
+    <div><div class="kpi-label">Lucro total</div><div class="kpi-value" style="color:var(--green)">${fmtMoney(totalLucro)}</div></div>
+    <div><div class="kpi-label">Ticket médio</div><div class="kpi-value">${sold.length?fmtMoney(sold.reduce((s,i)=>s+i.venda,0)/sold.length):'£0'}</div></div>
+  </div>`;
+  document.getElementById('soldContainer').innerHTML = sold.map(i => `
+    <div class="item-card">
+      <div class="item-thumb">📸</div>
+      <div class="item-body">
+        <div class="item-name">${i.nome}</div>
+        <div class="item-meta">Vendido em ${fmtDate(i.dataVenda)}</div>
+        <div class="item-meta">Lucro: <strong class="profit-pos">${fmtMoney(i.lucro)}</strong></div>
+        <div class="item-actions">
+          <button class="action-btn btn-gray" onclick="editItemById(${i.id})">Editar</button>
+          <button class="action-btn btn-red" onclick="deleteItemById(${i.id})">Excluir</button>
+        </div>
+      </div>
+    </div>`).join('') || '<div class="empty">Nenhuma venda registrada</div>';
+}
+
+// ======================= INSUMOS (COM EDIÇÃO) =======================
+function renderInsumos() {
+  let totalGasto = insumos.reduce((s,ins) => s + (ins.valorTotal || 0), 0);
+  const summaryHtml = `<div class="card" style="margin-bottom: 14px;">
+    <div class="card-title">Total gasto em insumos</div>
+    <div style="font-size: 1.8rem; font-weight: 800; color: var(--blue);">${fmtMoney(totalGasto)}</div>
+    <div class="item-meta">Total acumulado de todos os insumos</div>
+  </div>`;
+  const listHtml = insumos.length ? insumos.map(ins => `
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div style="flex:1;">
+        <strong>${ins.tipo}</strong>
+        <div class="item-meta">${ins.qtd} un · Total ${fmtMoney(ins.valorTotal)} · Unidade ${fmtMoney(ins.valorTotal/ins.qtd)}</div>
+        ${ins.obs ? `<div class="item-meta">📝 ${ins.obs}</div>` : ''}
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="action-btn btn-gray" onclick="editarInsumo(${ins.id})">✏️</button>
+        <button class="action-btn btn-red" onclick="removerInsumo(${ins.id})">🗑️</button>
+      </div>
+    </div>`).join('') : '<div class="empty">📦 Nenhum insumo cadastrado</div>';
+  document.getElementById('insumosContainer').innerHTML = summaryHtml + listHtml;
+}
+
+function openInsumoModal(id) {
+  editingInsumoId = id || null;
+  document.getElementById('insumoModalTitle').textContent = id ? 'Editar Insumo' : 'Adicionar Insumo';
+  if(id) {
+    const ins = insumos.find(i=>i.id===id);
+    if(ins) {
+      document.getElementById('ins_tipo').value = ins.tipo;
+      document.getElementById('ins_qtd').value = ins.qtd;
+      document.getElementById('ins_valor').value = formatarComVirgula(ins.valorTotal);
+      document.getElementById('ins_obs').value = ins.obs || '';
+    }
+  } else {
+    document.getElementById('ins_tipo').value = 'caixas';
+    document.getElementById('ins_qtd').value = '';
+    document.getElementById('ins_valor').value = '';
+    document.getElementById('ins_obs').value = '';
+  }
+  document.getElementById('insumoModal').classList.add('open');
+  configurarCampoMonetario(document.getElementById('ins_valor'));
+}
+function editarInsumo(id) { openInsumoModal(id); }
+function closeInsumoModal() { document.getElementById('insumoModal').classList.remove('open'); editingInsumoId = null; }
+function salvarInsumo() {
+  const tipo = document.getElementById('ins_tipo').value;
+  const qtd = parseInt(document.getElementById('ins_qtd').value);
+  const valor = parseDecimalComVirgula(document.getElementById('ins_valor').value);
+  const obs = document.getElementById('ins_obs').value.trim();
+  if(!qtd || qtd<=0 || isNaN(valor) || valor<=0) { showToast('Preencha qtd e valor'); return; }
+  if(editingInsumoId) {
+    const idx = insumos.findIndex(i=>i.id===editingInsumoId);
+    if(idx !== -1) { insumos[idx] = { ...insumos[idx], tipo, qtd, valorTotal: valor, obs }; }
+    showToast('Insumo atualizado');
+  } else {
+    insumos.push({ id: Date.now(), tipo, qtd, valorTotal: valor, obs });
+    showToast('Insumo adicionado');
+  }
+  persist();
+  closeInsumoModal();
+  renderInsumos();
+}
+function removerInsumo(id) {
+  if(confirm('Remover?')) {
+    insumos = insumos.filter(i=>i.id!==id);
+    persist();
+    renderInsumos();
+    showToast('Removido');
+  }
+}
 
 // ======================= FORMULÁRIO =======================
 function renderForm() {
@@ -959,7 +1158,6 @@ function renderForm() {
     if(origemSelect) origemSelect.value = '';
     currentMode = 'compra';
     document.querySelectorAll('.mode-tab').forEach((btn,i) => btn.classList.toggle('active', i===0));
-    // Reset Vinted fields
     document.getElementById('f_plataforma').value = '';
     document.getElementById('f_valorVinted').value = '0,00';
     document.getElementById('f_statusPagamento').value = 'para_enviar';
@@ -972,23 +1170,16 @@ function renderForm() {
   configurarCampoMonetario(document.getElementById('f_venda'));
   configurarCampoMonetario(document.getElementById('vendaValor'));
   configurarCampoMonetario(document.getElementById('ins_valor'));
-  configurarCampoMonetario(document.getElementById('f_valorVinted')); // NOVO
+  configurarCampoMonetario(document.getElementById('f_valorVinted'));
 }
 function updateFormVisibility() {
   document.getElementById('freteGroup').style.display = currentMode === 'compra' ? 'block' : 'none';
   document.getElementById('vendaGroup').style.display = currentMode === 'venda' ? 'block' : 'none';
-  const dataCompraDiv = document.getElementById('dataCompraGroup');
-  dataCompraDiv.style.display = (currentMode === 'compra') ? 'block' : 'none';
-  const loteDiv = document.getElementById('loteGroup');
-  loteDiv.style.display = (currentMode === 'compra') ? 'block' : 'none';
+  document.getElementById('dataCompraGroup').style.display = currentMode === 'compra' ? 'block' : 'none';
+  document.getElementById('loteGroup').style.display = currentMode === 'compra' ? 'block' : 'none';
   const origemGroup = document.getElementById('origemGroup');
-  if (currentMode === 'venda') {
-    origemGroup.style.display = 'none';
-    document.getElementById('f_origem').required = false;
-  } else {
-    origemGroup.style.display = 'block';
-    document.getElementById('f_origem').required = true;
-  }
+  if(currentMode === 'venda') { origemGroup.style.display = 'none'; document.getElementById('f_origem').required = false; }
+  else { origemGroup.style.display = 'block'; document.getElementById('f_origem').required = true; }
   updateLucroPreview();
 }
 function updateLucroPreview() {
@@ -1003,19 +1194,22 @@ function updateLucroPreview() {
   span.textContent = fmtMoney(lucro);
   span.style.color = lucro>=0 ? 'var(--green)' : 'var(--red)';
 }
-function previewPhoto(input) { if(input.files.length) { const r = new FileReader(); r.onload=e=>{ document.getElementById('f_fotoBase64').value = e.target.result; document.getElementById('fotoPreviewWrap').innerHTML = `<img src="${e.target.result}" style="width:60px; border-radius:8px;">`; }; r.readAsDataURL(input.files[0]); } }
+function previewPhoto(input) {
+  if(input.files.length) {
+    const r = new FileReader();
+    r.onload=e=>{ document.getElementById('f_fotoBase64').value = e.target.result; document.getElementById('fotoPreviewWrap').innerHTML = `<img src="${e.target.result}" style="width:60px; border-radius:8px;">`; };
+    r.readAsDataURL(input.files[0]);
+  }
+}
 function salvarItem() {
   const nome = document.getElementById('f_nome').value.trim();
   if(!nome) { showToast('Nome obrigatório'); return; }
-  
   let origem = null;
-  if (currentMode !== 'venda') {
+  if(currentMode !== 'venda') {
     origem = document.getElementById('f_origem').value;
     if(!origem) { showToast('Selecione a origem do dinheiro'); return; }
-  } else {
-    origem = 'externo';
-  }
-  
+  } else { origem = 'externo'; }
+
   let compra = parseDecimalComVirgula(document.getElementById('f_compra').value);
   let frete = parseDecimalComVirgula(document.getElementById('f_frete').value);
   let insumosCusto = parseDecimalComVirgula(document.getElementById('f_insumos').value);
@@ -1032,60 +1226,40 @@ function salvarItem() {
   if(currentMode === 'estoque') status = 'estoque';
   else if(currentMode === 'venda') status = 'vendido';
   const now = new Date().toISOString();
-  
-  // NOVOS CAMPOS VINTED
+
   const plataforma = document.getElementById('f_plataforma').value;
   const valorVinted = parseDecimalComVirgula(document.getElementById('f_valorVinted').value);
   let statusPagamento = document.getElementById('f_statusPagamento').value;
-  // Se não for Vinted, statusPagamento fica vazio
   if(plataforma !== 'vinted') statusPagamento = '';
-  // Se for venda mas status é vendido, e plataforma Vinted, manter statusPagamento
-  let dataEnvio = null;
-  
-  // Lote
-  let quantidade = 1;
-  let dividir = false;
-  if (currentMode === 'compra') {
+
+  let quantidade = 1, dividir = false;
+  if(currentMode === 'compra') {
     quantidade = parseInt(document.getElementById('f_quantidade').value) || 1;
     dividir = document.getElementById('f_dividirValor').checked;
-    if (quantidade < 1) quantidade = 1;
+    if(quantidade < 1) quantidade = 1;
   }
-  
-  if (editId !== null) {
-    // Editar item único (ignorar lote na edição)
+
+  if(editId !== null) {
     const idx = items.findIndex(i=>i.id===editId);
     if(idx !== -1) {
       const itemAtual = items[idx];
-      Object.assign(itemAtual, { nome, compra, frete, insumosCusto, venda, condicao, observacao, foto, status, origemDinheiro: origem,
-                                 plataforma, valorVinted, statusPagamento });
+      Object.assign(itemAtual, { nome, compra, frete, insumosCusto, venda, condicao, observacao, foto, status, origemDinheiro: origem, plataforma, valorVinted, statusPagamento });
       if(dataCompra) itemAtual.dataCompra = dataCompra;
       if(status === 'vendido' && !itemAtual.dataVenda) itemAtual.dataVenda = now;
       if(status !== 'vendido') itemAtual.dataVenda = null;
       calcularItem(itemAtual);
     }
-    persist();
-    editId = null;
-    showToast('Item atualizado');
-    goTab('itens');
-    return;
+    persist(); editId = null; showToast('Item atualizado'); goTab('itens'); return;
   }
-  
-  // Novo item em lote
+
   const novosItens = [];
-  for (let i = 0; i < quantidade; i++) {
-    let compraItem = compra;
-    let freteItem = frete;
-    if (dividir && quantidade > 1) {
+  for(let i=0; i<quantidade; i++) {
+    let compraItem = compra, freteItem = frete;
+    if(dividir && quantidade > 1) {
       compraItem = parseFloat((compra / quantidade).toFixed(2));
       freteItem = parseFloat((frete / quantidade).toFixed(2));
     }
-    const novo = { 
-      id: Date.now() + i, nome, compra: compraItem, frete: freteItem, insumosCusto, venda, condicao, observacao, foto, 
-      quantidade:1, status, dataCriacao: now, dataVenda: status==='vendido'?now:null,
-      dataCompra: dataCompra || now.split('T')[0],
-      origemDinheiro: origem,
-      plataforma, valorVinted, statusPagamento, dataEnvio: null
-    };
+    const novo = { id: Date.now()+i, nome, compra: compraItem, frete: freteItem, insumosCusto, venda, condicao, observacao, foto, quantidade:1, status, dataCriacao: now, dataVenda: status==='vendido'?now:null, dataCompra: dataCompra||now.split('T')[0], origemDinheiro: origem, plataforma, valorVinted, statusPagamento, dataEnvio: null };
     calcularItem(novo);
     novosItens.push(novo);
   }
@@ -1097,7 +1271,7 @@ function salvarItem() {
 function cancelarEdicao() { editId = null; goTab('itens'); }
 function deleteCurrentEdit() { if(editId && confirm('Excluir?')) deleteItemById(editId, true); editId = null; goTab('itens'); }
 
-// ======================= FUNÇÕES VINTED (NOVAS) =======================
+// ======================= VINTED =======================
 function toggleVintedFields() {
   const p = document.getElementById('f_plataforma').value;
   document.getElementById('vintedFieldsForm').style.display = p === 'vinted' ? 'block' : 'none';
@@ -1110,12 +1284,32 @@ function marcarEnviado(id) {
   items[idx].dataEnvio = new Date().toISOString();
   persist(); showToast('📦 Marcado como enviado!'); renderTab(currentTab);
 }
-
 function marcarRecebido(id) {
   const idx = items.findIndex(i => i.id === id);
   if(idx === -1) return;
   items[idx].statusPagamento = 'recebido';
-  persist(); showToast('✅ Dinheiro recebido!'); renderTab(currentTab);
+  persist(); showToast('Dinheiro recebido!'); renderTab(currentTab);
+}
+
+// Edição inline Vinted
+function abrirVintedEdit(id) {
+  const item = items.find(i => i.id === id);
+  if(!item) return;
+  document.getElementById('vintedEdit_id').value = id;
+  document.getElementById('vintedEdit_valor').value = formatarComVirgula(item.valorVinted || 0);
+  document.getElementById('vintedEdit_status').value = item.statusPagamento || 'para_enviar';
+  document.getElementById('vintedEditModal').classList.add('open');
+  configurarCampoMonetario(document.getElementById('vintedEdit_valor'));
+}
+function fecharModalVintedEdit() { document.getElementById('vintedEditModal').classList.remove('open'); }
+function salvarVintedEdit() {
+  const id = parseInt(document.getElementById('vintedEdit_id').value);
+  const idx = items.findIndex(i => i.id === id);
+  if(idx === -1) return;
+  items[idx].valorVinted = parseDecimalComVirgula(document.getElementById('vintedEdit_valor').value);
+  items[idx].statusPagamento = document.getElementById('vintedEdit_status').value;
+  if(items[idx].statusPagamento === 'enviado' && !items[idx].dataEnvio) items[idx].dataEnvio = new Date().toISOString();
+  persist(); fecharModalVintedEdit(); showToast('Item Vinted atualizado!'); renderTab(currentTab);
 }
 
 function getVintedStats() {
@@ -1133,25 +1327,46 @@ function getVintedStats() {
   };
 }
 
+function renderVintedWidget() {
+  const vs = getVintedStats();
+  document.getElementById('vintedWidgetContent').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div style="flex:1; background:#dcfce7; border-radius:12px; padding:6px; text-align:center;">
+        <div style="font-size:0.6rem;">Recebido</div>
+        <div style="font-weight:800; font-size:0.9rem;">${fmtMoney(vs.recebido)}</div>
+      </div>
+      <div style="flex:1; background:#dbeafe; border-radius:12px; padding:6px; text-align:center;">
+        <div style="font-size:0.6rem;">A caminho</div>
+        <div style="font-weight:800; font-size:0.9rem;">${fmtMoney(vs.aCaminho)}</div>
+      </div>
+      <div style="flex:1; background:#fef3c7; border-radius:12px; padding:6px; text-align:center;">
+        <div style="font-size:0.6rem;">Para enviar</div>
+        <div style="font-weight:800; font-size:0.9rem;">${fmtMoney(vs.paraEnviar)}</div>
+      </div>
+    </div>
+    <button class="action-btn btn-purple" style="width:100%; margin-top:8px;" onclick="goTab('vinted')">Ver detalhes →</button>
+  `;
+}
+
 function renderVinted() {
   const vs = getVintedStats();
   const total = vs.recebido + vs.aCaminho + vs.paraEnviar;
 
   document.getElementById('vintedSummaryCard').innerHTML = `
-    <div style="font-size:1.5rem; font-weight:800; color:#7c3aed; margin-bottom:12px;">💜 ${fmtMoney(total)} total líquido</div>
+    <div style="font-size:1.5rem; font-weight:800; color:#7c3aed; margin-bottom:12px;">Vinted — ${fmtMoney(total)} total líquido</div>
     <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:center;">
       <div style="background:#dcfce7; border-radius:10px; padding:10px;">
-        <div style="font-size:0.6rem; font-weight:700; color:#15803d;">✅ RECEBIDO</div>
+        <div style="font-size:0.6rem; font-weight:700; color:#15803d;">RECEBIDO</div>
         <div style="font-size:0.95rem; font-weight:800; color:#15803d;">${fmtMoney(vs.recebido)}</div>
         <div style="font-size:0.6rem; color:#64748b;">${vs.itemsRecebidos.length} item(s)</div>
       </div>
       <div style="background:#dbeafe; border-radius:10px; padding:10px;">
-        <div style="font-size:0.6rem; font-weight:700; color:#1e40af;">🔵 A CAMINHO</div>
+        <div style="font-size:0.6rem; font-weight:700; color:#1e40af;">A CAMINHO</div>
         <div style="font-size:0.95rem; font-weight:800; color:#1e40af;">${fmtMoney(vs.aCaminho)}</div>
         <div style="font-size:0.6rem; color:#64748b;">${vs.itemsEnviados.length} item(s)</div>
       </div>
       <div style="background:#fef3c7; border-radius:10px; padding:10px;">
-        <div style="font-size:0.6rem; font-weight:700; color:#b45309;">📬 ENVIAR</div>
+        <div style="font-size:0.6rem; font-weight:700; color:#b45309;">ENVIAR</div>
         <div style="font-size:0.95rem; font-weight:800; color:#b45309;">${fmtMoney(vs.paraEnviar)}</div>
         <div style="font-size:0.6rem; color:#64748b;">${vs.itemsParaEnviar.length} item(s)</div>
       </div>
@@ -1160,91 +1375,91 @@ function renderVinted() {
   // Para enviar
   document.getElementById('vintedParaEnviarCard').innerHTML = vs.itemsParaEnviar.length ? `
     <div class="card">
-      <div class="card-title" style="color:#b45309;">⚠️ Para enviar</div>
+      <div class="card-title" style="color:#b45309;">Para enviar</div>
       ${vs.itemsParaEnviar.map(i => `
         <div class="item-card">
           <div class="item-thumb">📬</div>
           <div class="item-body">
             <div class="item-name">${i.nome}</div>
-            <div class="item-meta">💜 ${fmtMoney(i.valorVinted)} líquido</div>
+            <div class="item-meta">Líquido Vinted: ${fmtMoney(i.valorVinted)}</div>
             <div class="item-meta">Vendido: ${fmtDate(i.dataVenda)}</div>
             <div class="item-actions">
               <button class="action-btn btn-purple" onclick="marcarEnviado(${i.id})">📦 Marcar enviado</button>
+              <button class="action-btn btn-gray" onclick="abrirVintedEdit(${i.id})">✏️ Editar</button>
             </div>
           </div>
         </div>`).join('')}
-    </div>` : '<div class="empty">📬 Nenhum item aguardando envio.</div>';
+    </div>` : '<div class="empty">Nenhum item aguardando envio.</div>';
 
   // Enviados
   document.getElementById('vintedEnviadosCard').innerHTML = vs.itemsEnviados.length ? `
     <div class="card">
-      <div class="card-title" style="color:#1e40af;">🔵 Aguardar confirmação</div>
+      <div class="card-title" style="color:#1e40af;">Aguardando confirmação</div>
       ${vs.itemsEnviados.map(i => {
         const dias = i.dataEnvio ? Math.floor((new Date()-new Date(i.dataEnvio))/864e5) : 0;
-        return `
-          <div class="item-card">
-            <div class="item-thumb">🔵</div>
-            <div class="item-body">
-              <div class="item-name">${i.nome}</div>
-              <div class="item-meta">💜 ${fmtMoney(i.valorVinted)} líquido</div>
-              <div class="item-meta">Enviado há ${dias} dia(s)</div>
-              <div class="item-actions">
-                <button class="action-btn btn-green" onclick="marcarRecebido(${i.id})">✅ Dinheiro recebido</button>
-              </div>
+        return `<div class="item-card">
+          <div class="item-thumb">📦</div>
+          <div class="item-body">
+            <div class="item-name">${i.nome}</div>
+            <div class="item-meta">Líquido Vinted: ${fmtMoney(i.valorVinted)}</div>
+            <div class="item-meta">Enviado há ${dias} dia(s)</div>
+            <div class="item-actions">
+              <button class="action-btn btn-green" onclick="marcarRecebido(${i.id})">Dinheiro recebido</button>
+              <button class="action-btn btn-gray" onclick="abrirVintedEdit(${i.id})">✏️ Editar</button>
             </div>
-          </div>`;
+          </div>
+        </div>`;
       }).join('')}
-    </div>` : '<div class="empty">🔵 Nenhum item aguardando confirmação.</div>';
+    </div>` : '<div class="empty">Nenhum item aguardando confirmação.</div>';
 
   // Recebidos este mês
   const recMes = vs.itemsRecebidos.filter(i => i.dataVenda?.startsWith(new Date().toISOString().slice(0,7)));
   document.getElementById('vintedRecebidosCard').innerHTML = recMes.length ? `
     <div class="card">
-      <div class="card-title" style="color:#15803d;">✅ Recebido este mês — ${fmtMoney(vs.recebidoMes)}</div>
+      <div class="card-title" style="color:#15803d;">Recebido este mês — ${fmtMoney(vs.recebidoMes)}</div>
       ${recMes.map(i => `
         <div class="item-card">
           <div class="item-thumb">✅</div>
           <div class="item-body">
             <div class="item-name">${i.nome}</div>
-            <div class="item-meta">💜 ${fmtMoney(i.valorVinted)}</div>
+            <div class="item-meta">Líquido Vinted: ${fmtMoney(i.valorVinted)}</div>
             <div class="item-meta">Vendido: ${fmtDate(i.dataVenda)}</div>
+            <div class="item-actions">
+              <button class="action-btn btn-gray" onclick="abrirVintedEdit(${i.id})">✏️ Editar</button>
+            </div>
           </div>
         </div>`).join('')}
-    </div>` : '<div class="empty">✅ Nenhum pagamento recebido neste mês.</div>';
+    </div>` : '<div class="empty">Nenhum pagamento recebido neste mês.</div>';
 }
-
-function renderVintedWidget() {
-  const vs = getVintedStats();
-  const total = vs.recebido + vs.aCaminho + vs.paraEnviar;
-  const widgetHtml = `
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div style="flex:1; background:#dcfce7; border-radius:12px; padding:6px; text-align:center;">
-        <div style="font-size:0.6rem;">✅ Recebido</div>
-        <div style="font-weight:800; font-size:0.9rem;">${fmtMoney(vs.recebido)}</div>
-      </div>
-      <div style="flex:1; background:#dbeafe; border-radius:12px; padding:6px; text-align:center;">
-        <div style="font-size:0.6rem;">🔵 A caminho</div>
-        <div style="font-weight:800; font-size:0.9rem;">${fmtMoney(vs.aCaminho)}</div>
-      </div>
-      <div style="flex:1; background:#fef3c7; border-radius:12px; padding:6px; text-align:center;">
-        <div style="font-size:0.6rem;">📬 Para enviar</div>
-        <div style="font-weight:800; font-size:0.9rem;">${fmtMoney(vs.paraEnviar)}</div>
-      </div>
-    </div>
-    <button class="action-btn btn-purple" style="width:100%; margin-top:8px;" onclick="goTab('vinted')">Ver detalhes →</button>
-  `;
-  document.getElementById('vintedWidgetContent').innerHTML = widgetHtml;
-}
-
-// ======================= INSUMOS =======================
-function openInsumoModal() { document.getElementById('insumoModal').classList.add('open'); configurarCampoMonetario(document.getElementById('ins_valor')); }
-function closeInsumoModal() { document.getElementById('insumoModal').classList.remove('open'); }
-function adicionarInsumo() { const tipo = document.getElementById('ins_tipo').value; const qtd = parseInt(document.getElementById('ins_qtd').value); const valor = parseDecimalComVirgula(document.getElementById('ins_valor').value); if(!qtd || qtd<=0 || isNaN(valor) || valor<=0) { showToast('Preencha qtd e valor'); return; } insumos.push({ id: Date.now(), tipo, qtd, valorTotal: valor, obs: '' }); persist(); closeInsumoModal(); renderInsumos(); showToast('Insumo adicionado'); }
-function removerInsumo(id) { if(confirm('Remover?')) { insumos = insumos.filter(i=>i.id!==id); persist(); renderInsumos(); showToast('Removido'); } }
 
 // ======================= EXPORT/IMPORT =======================
-function exportData() { const blob = new Blob([JSON.stringify({items,insumos},null,2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `revenda_backup_${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(a.href); showToast('Exportado'); }
-function importData(event) { const file = event.target.files[0]; if(!file) return; const reader = new FileReader(); reader.onload = e => { try { const d = JSON.parse(e.target.result); if(d.items) items = d.items; if(d.insumos) insumos = d.insumos; items.forEach(i=>calcularItem(i)); persist(); showToast('Importado'); renderDashboard(); } catch(e) { showToast('Arquivo inválido'); } }; reader.readAsText(file); event.target.value = ''; }
+function exportData() {
+  const blob = new Blob([JSON.stringify({items,insumos},null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `revenda_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Exportado');
+}
+function importData(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const d = JSON.parse(e.target.result);
+      if(d.items) items = d.items;
+      if(d.insumos) insumos = d.insumos;
+      items.forEach(i=>calcularItem(i));
+      persist();
+      showToast('Importado');
+      renderDashboard();
+    } catch(e) { showToast('Arquivo inválido'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
 
 // ======================= NAVEGAÇÃO =======================
 function goTab(tab) {
@@ -1318,4 +1533,3 @@ goTab('dashboard');
 </script>
 </body>
 </html>
-```
